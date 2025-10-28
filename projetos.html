@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projetos | Ajude o Próximo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Nossos Projetos</h1>
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="cadastro.html">Cadastro</a></li>
+      </ul>
+      <div class="hamburguer">&#9776;</div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cards">
+      <div class="card">
+        <img src="imagens/voluntario.jpg" alt="Voluntários">
+        <h3>Trabalho Voluntário</h3>
+        <p>Participe de ações que mudam vidas e fortalecem comunidades.</p>
+        <button>Participar</button>
+      </div>
+
+      <div class="card">
+        <img src="imagens/doacao.jpg" alt="Doações">
+        <h3>Campanhas de Doação</h3>
+        <p>Doe alimentos, roupas e brinquedos para quem mais precisa.</p>
+        <button>Saiba Mais</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Ajude o Próximo - Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    const hamburguer = document.querySelector('.hamburguer');
+    const menu = document.querySelector('.menu ul');
+    hamburguer.addEventListener('click', () => {
+      menu.classList.toggle('ativo');
+    });
+  </script>
+</body>
+</html>
+

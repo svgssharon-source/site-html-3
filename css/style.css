@@ -1,0 +1,221 @@
+/* =========================
+   DESIGN SYSTEM
+========================= */
+:root {
+  /* Cores */
+  --cor-primaria: #2a9d8f;
+  --cor-secundaria: #264653;
+  --cor-clara: #f0f0f0;
+  --cor-escura: #1d3557;
+  --cor-neutra: #e9ecef;
+  --cor-sucesso: #2ecc71;
+  --cor-erro: #e76f51;
+  --cor-aviso: #f4a261;
+
+  /* Tipografia */
+  --fonte-principal: 'Arial', sans-serif;
+  --tamanho-fonte-pequena: 14px;
+  --tamanho-fonte-media: 16px;
+  --tamanho-fonte-grande: 20px;
+  --tamanho-fonte-titulo: 28px;
+  --tamanho-fonte-destaque: 36px;
+
+  /* Espaçamento modular */
+  --espaco-1: 8px;
+  --espaco-2: 16px;
+  --espaco-3: 24px;
+  --espaco-4: 32px;
+  --espaco-5: 48px;
+  --espaco-6: 64px;
+}
+
+/* =========================
+   RESET E BODY
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fonte-principal);
+  background-color: var(--cor-clara);
+  color: var(--cor-escura);
+}
+
+/* =========================
+   HEADER E MENU
+========================= */
+header {
+  background-color: var(--cor-primaria);
+  color: white;
+  padding: var(--espaco-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+header h1 {
+  font-size: var(--tamanho-fonte-grande);
+}
+
+/* Menu */
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: var(--espaco-3);
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: var(--espaco-1);
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+/* Dropdown */
+.dropdown {
+  position: relative;
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--cor-secundaria);
+  padding: var(--espaco-2);
+  list-style: none;
+  min-width: 150px;
+}
+
+.dropdown:hover .submenu {
+  display: block;
+}
+
+.submenu li {
+  margin-bottom: var(--espaco-1);
+}
+
+.submenu li:last-child {
+  margin-bottom: 0;
+}
+
+.submenu a {
+  color: white;
+  font-weight: normal;
+}
+
+/* Hambúrguer (mobile) */
+.hamburguer {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* =========================
+   MAIN
+========================= */
+main {
+  padding: var(--espaco-3);
+}
+
+/* Cards (projetos) */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--espaco-3);
+}
+
+.card {
+  background-color: white;
+  border-radius: 8px;
+  padding: var(--espaco-2);
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: var(--espaco-2);
+}
+
+.card button {
+  margin-top: var(--espaco-2);
+}
+
+/* =========================
+   FORMULÁRIOS
+========================= */
+form {
+  background-color: white;
+  padding: var(--espaco-3);
+  border-radius: 8px;
+  max-width: 600px;
+  margin: auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+form label {
+  display: block;
+  margin-bottom: var(--espaco-1);
+  font-weight: bold;
+}
+
+form input, form select {
+  width: 100%;
+  padding: var(--espaco-1);
+  margin-bottom: var(--espaco-2);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+form button, form input[type="submit"] {
+  background-color: var(--cor-secundaria);
+  color: white;
+  border: none;
+  padding: var(--espaco-2);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+form button:hover, form input[type="submit"]:hover {
+  background-color: var(--cor-primaria);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  background-color: var(--cor-secundaria);
+  color: white;
+  text-align: center;
+  padding: var(--espaco-2);
+  margin-top: var(--espaco-4);
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+@media (max-width: 1024px) {
+  body { font-size: var(--tamanho-fonte-media); }
+}
+
+@media (max-width: 768px) {
+  header { flex-direction: column; align-items: flex-start; }
+  .hamburguer { display: block; }
+  .menu ul { display: none; flex-direction: column; gap: var(--espaco-2); width: 100%; }
+  .menu ul.ativo { display: flex; }
+}
+
+@media (max-width: 480px) {
+  header h1 { font-size: var(--tamanho-fonte-media); }
+  .cards { grid-template-columns: 1fr; }
+}
